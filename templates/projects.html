@@ -1,0 +1,9 @@
+{% extends "layout.html" %}
+{% block content %}
+<section class="page-heading projects-heading"><p class="eyebrow">02 / THINGS I’VE MADE</p><h1>Selected<br><span class="muted">projects.</span></h1><p class="intro">A few small builds, each teaching me something new.</p></section>
+<section class="project-list" aria-label="Projects">
+  {% for project in projects %}
+  <article class="project-card"><div class="project-index">0{{ loop.index }}</div><div class="project-info"><p class="eyebrow">{{ project.category }}</p><h2>{{ project.title }}</h2><p class="project-description">{{ project.description }}</p><div class="tags">{% for tool in project.tools %}<span>{{ tool }}</span>{% endfor %}</div></div><div class="project-arrow" aria-hidden="true">↗</div></article>
+  {% endfor %}
+</section>
+{% endblock %}
